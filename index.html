@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERUS | Cinematic Luxury Experience</title>
+  <meta name="description" content="A cinematic 3D car dealership experience built with Three.js and GSAP.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Lucide for UI icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Import maps polyfill for ES modules compatibility -->
+  <script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
+
+  <!-- Three.js and GSAP Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+        "gsap": "https://unpkg.com/gsap@3.12.5/index.js",
+        "gsap/ScrollTrigger": "https://unpkg.com/gsap@3.12.5/ScrollTrigger.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-content">
+      <div class="logo">AERUS</div>
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="loading-text">Preparing Premium Experience... 0%</p>
+    </div>
+  </div>
+
+  <!-- Missing Model Warning (only shown if GLTF fails) -->
+  <div id="model-warning" class="model-warning hidden">
+    <h3><i data-lucide="alert-triangle"></i> Model Missing</h3>
+    <p>Please place your high-quality realistic car model at: <br><code>./models/car.glb</code></p>
+    <p class="small">The website needs a real GLB/GLTF model to simulate. For demonstration, we will load a fallback proxy geometry if the literal file is missing, but to experience the cinematic luxury, you must provide the asset.</p>
+  </div>
+
+  <!-- Canvas Container -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- UI Overlay -->
+  <div class="ui-layer">
+    
+    <!-- Header Navigation -->
+    <header class="navbar">
+      <div class="nav-logo">AERUS</div>
+      <nav class="nav-links">
+        <a href="#hero">Design</a>
+        <a href="#performance">Performance</a>
+        <a href="#interior">Interior</a>
+        <a href="#technology">Technology</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-primary">Build Yours</button>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <div class="scroll-container">
+      
+      <!-- Intro Section -->
+      <section id="hero" class="section hero-section">
+        <div class="content-block left-align">
+          <h1 class="main-title">AERUS <br><span>GT</span></h1>
+          <p class="subtitle">Experience performance with uncompromising elegance.</p>
+          <div class="scroll-indicator">
+            <p>Scroll to Explore</p>
+            <div class="mouse-icon">
+              <div class="wheel"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Performance Section -->
+      <section id="performance" class="section performance-section">
+        <div class="content-block right-align">
+          <h2>Pure <br>Adrenaline</h2>
+          <p>A dual-motor electric drivetrain producing 800 horsepower. Zero to sixty in 2.1 seconds. The aerodynamic chassis hugs every apex.</p>
+          <ul class="specs-list">
+            <li><strong>800</strong> HP</li>
+            <li><strong>2.1s</strong> 0-60 MPH</li>
+            <li><strong>Top Speed</strong> 200 MPH</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Interior Section -->
+      <section id="interior" class="section interior-section">
+        <div class="content-block left-align">
+          <h2>Bespoke <br>Sanctuary</h2>
+          <p>Hand-stitched vegan leather, immersive ambient lighting, and acoustic glass completely isolate you from the noise of the outside world.</p>
+        </div>
+      </section>
+
+      <!-- Technology Section -->
+      <section id="technology" class="section technology-section">
+        <div class="content-block right-align">
+          <h2>Neural <br>Intuition</h2>
+          <p>Advanced LiDAR sensing and fully autonomous driving capabilities constantly process the environment, keeping you safe while taking control when you demand relaxation.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Live Configurator (Fixed positioning) -->
+    <div class="configurator-panel">
+      
+      <div class="config-toggle" id="configToggle">
+        <i data-lucide="settings-2"></i> Configure 
+      </div>
+
+      <div class="config-content hidden" id="configContent">
+        <div class="config-section">
+          <h4>Exterior Finish</h4>
+          <div class="color-picker">
+            <button class="color-btn active" data-color="#0a0a0a" style="background: #0a0a0a;" aria-label="Obsidian Black"></button>
+            <button class="color-btn" data-color="#e8e8e8" style="background: #e8e8e8;" aria-label="Pearl White"></button>
+            <button class="color-btn" data-color="#8a0303" style="background: #8a0303;" aria-label="Crimson Red"></button>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <h4>Illumination</h4>
+          <label class="switch-container">
+            <span>Headlights</span>
+            <input type="checkbox" id="headlightToggle" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <div class="config-section">
+          <h4>Interaction</h4>
+          <p class="hint">Left Click + Drag: Rotate Camera<br>Scroll: Explore Features</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
